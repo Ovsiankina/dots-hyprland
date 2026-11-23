@@ -16,6 +16,8 @@ Item {
         return Translation.tr("Search with Google Lens");
     case RegionSelection.SnipAction.CharRecognition:
         return Translation.tr("Recognize text");
+    case RegionSelection.SnipAction.Translate:
+        return Translation.tr("Translate German → English");
     case RegionSelection.SnipAction.Record:
     case RegionSelection.SnipAction.RecordWithSound:
         return Translation.tr("Record region");
@@ -28,6 +30,8 @@ Item {
         return "image_search";
     case RegionSelection.SnipAction.CharRecognition:
         return "document_scanner";
+    case RegionSelection.SnipAction.Translate:
+        return "translate";
     case RegionSelection.SnipAction.Record:
     case RegionSelection.SnipAction.RecordWithSound:
         return "videocam";

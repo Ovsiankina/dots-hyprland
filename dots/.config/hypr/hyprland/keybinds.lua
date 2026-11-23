@@ -130,6 +130,7 @@ hl.bind("SUPER + SHIFT + A", global("quickshell:regionSearch")) -- Google Lens
 hl.bind("SUPER + SHIFT + A", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pidof slurp || ~/.config/hypr/hyprland/scripts/snip_to_search.sh")) -- [hidden] Google Lens (fallback)
 -- OCR
 hl.bind("SUPER + SHIFT + T", global("quickshell:regionOcr")) -- Character recognition >> clipboard
+hl.bind("SUPER + SHIFT + U", global("quickshell:regionTranslate")) -- OCR German >> translate to English (übersetzen)
 -- bind = Super+Shift, T,exec, qs -c $qsConfig ipc call TEST_ALIVE || pidof slurp || grim -g "$(slurp $SLURP_ARGS)" "/tmp/ocr_image.png" && tesseract "/tmp/ocr_image.png" stdout -l $(tesseract --list-langs | awk 'NR>1{print $1}' | tr '\\n' '+' | sed 's/\\+$/\\n/') | wl-copy && rm "/tmp/ocr_image.png" # [hidden]
 -- Color picker
 hl.bind("SUPER + SHIFT + C", exec("hyprpicker -a"), { description = "Color picker" }) -- Pick color (Hex) >> clipboard

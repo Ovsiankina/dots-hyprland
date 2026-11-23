@@ -62,6 +62,14 @@ Scope {
         GlobalStates.regionSelectorOpen = true
     }
 
+    function translate() {
+        root.action = RegionSelection.SnipAction.Translate
+        root.selectionMode = RegionSelection.SelectionMode.RectCorners
+        // Warm up the RapidOCR daemon while the user is still dragging (no-op if already running)
+        Quickshell.execDetached([Directories.ocrTranslateScriptPath, "--warm"])
+        GlobalStates.regionSelectorOpen = true
+    }
+
     function record() {
         root.action = RegionSelection.SnipAction.Record
         root.selectionMode = RegionSelection.SelectionMode.RectCorners
@@ -90,6 +98,9 @@ Scope {
         function ocr() {
             root.ocr()
         }
+        function translate() {
+            root.translate()
+        }
         function record() {
             root.record()
         }
@@ -112,6 +123,11 @@ Scope {
         name: "regionOcr"
         description: "Recognizes text in the selected region"
         onPressed: root.ocr()
+    }
+    GlobalShortcut {
+        name: "regionTranslate"
+        description: "Translates German text in the selected region to English"
+        onPressed: root.translate()
     }
     GlobalShortcut {
         name: "regionRecord"

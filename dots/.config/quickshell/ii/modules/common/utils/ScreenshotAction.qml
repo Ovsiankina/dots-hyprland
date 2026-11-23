@@ -19,13 +19,14 @@ Singleton {
         Search,
         CharRecognition,
         Record,
-        RecordWithSound
+        RecordWithSound,
+        Translate
     }
 
     property string imageSearchEngineBaseUrl: Config.options.search.imageSearch.imageSearchEngineBaseUrl
     property string fileUploadApiEndpoint: "https://uguu.se/upload"
 
-    function getCommand(x, y, width, height, screenshotPath, action, saveDir = "") {
+    function getCommand(x, y, width, height, screenshotPath, action, saveDir = "", screenName = "") {
         // Set command for action
         const rx = Math.round(x);
         const ry = Math.round(y);
@@ -66,6 +67,9 @@ Singleton {
                 break;
             case ScreenshotAction.Action.CharRecognition:
                 return ["bash", "-c", `${cropInPlace} && tesseract '${StringUtils.shellSingleQuoteEscape(screenshotPath)}' stdout -l $(tesseract --list-langs | awk 'NR>1{print $1}' | tr '\\n' '+' | sed 's/\\+$/\\n/') | wl-copy && ${cleanup}`]
+                break;
+            case ScreenshotAction.Action.Translate:
+                return ["bash", "-c", `${cropInPlace} && '${StringUtils.shellSingleQuoteEscape(Directories.ocrTranslateScriptPath)}' '${StringUtils.shellSingleQuoteEscape(screenshotPath)}' '${StringUtils.shellSingleQuoteEscape(screenName)}'; ${cleanup}`]
                 break;
             case ScreenshotAction.Action.Record:
                 return ["bash", "-c", `${Directories.recordScriptPath} --region '${slurpRegion}'`]
