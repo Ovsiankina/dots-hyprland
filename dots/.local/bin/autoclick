@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Toggle auto-clicker: spam left click at the cursor every ~30 ms. Run again to stop.
+#
+# Never kill ydotool mid-click: `ydotool click -r N` sends down/up as separate events, and a kill
+# between them leaves BTN_LEFT held on the virtual device -> nothing on the desktop is clickable.
+# Instead the loop runs one complete click per ydotool call and stops between clicks when
+# RUNFILE disappears. On stop we additionally release the button and verify the kernel state;
+# if it's somehow still held, restarting ydotoold destroys the device (forces a release).
+RUNDIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+RUNFILE="$RUNDIR/autoclick.run"   # exists while clicking; contains the loop PID
+export YDOTOOL_SOCKET="${YDOTOOL_SOCKET:-$RUNDIR/.ydotool_socket}"
+
+ydotool_event_node() { # eventN of the ydotoold virtual device
+    awk '/^N: Name="ydotoold virtual device"/{f=1} f&&/^H:/{match($0,/event[0-9]+/); print substr($0,RSTART,RLENGTH); exit}' \
+        /proc/bus/input/devices
+}
+
+left_held() { # exit 0 if BTN_LEFT is held on the virtual device
+    local ev; ev="$(ydotool_event_node)"; [[ -n $ev ]] || return 1
+    python3 -I - "/dev/input/$ev" <<'EOF'
+import fcntl, os, sys
+fd = os.open(sys.argv[1], os.O_RDONLY); b = bytearray(96)
+fcntl.ioctl(fd, (2 << 30) | (96 << 16) | (ord('E') << 8) | 0x18, b)  # EVIOCGKEY
+sys.exit(0 if b[0x110 // 8] >> (0x110 % 8) & 1 else 1)
+EOF
+}
+
+release() {
+    ydotool click 0x80 >/dev/null 2>&1
+    if left_held; then
+        systemctl --user restart ydotool
+        notify-send -a autoclick "autoclick" "Left button was stuck; restarted ydotoold to release it"
+    fi
+}
+
+if [[ -f $RUNFILE ]]; then
+    pid="$(<"$RUNFILE")"
+    rm -f "$RUNFILE"                     # loop sees this and exits after its current click
+    if [[ $pid =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+        for _ in $(seq 50); do           # wait up to 1 s for a clean exit
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 0.02
+        done
+        # Last resort: kill the loop shell only; a running `ydotool click` child still completes its click.
+        kill -0 "$pid" 2>/dev/null && kill -KILL "$pid"
+        release
+        exit 0
+    fi
+    release                              # stale RUNFILE: make sure nothing is held, then start fresh
+fi
+
+(
+    trap '' TERM INT HUP                 # a stray signal must not interrupt a click halfway
+    sleep 0.3                            # give you time to release Ctrl, otherwise the first clicks are Ctrl+clicks
+    while [[ -f $RUNFILE ]]; do
+        ydotool click -D 15 0xC0 >/dev/null 2>&1   # one complete down/up per call (~30 ms incl. its own delays)
+    done
+) &
+echo $! > "$RUNFILE"
