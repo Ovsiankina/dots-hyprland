@@ -185,7 +185,6 @@ disable_browser_doh() {
         "chrome.cloudflare-dns.com"
         "cloudflare-dns.com"
         "mozilla.cloudflare-dns.com"
-        "doh.cleanbrowsing.org"
         "dns.nextdns.io"
         "doh.opendns.com"
     )
