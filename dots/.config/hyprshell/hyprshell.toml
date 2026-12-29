@@ -8,6 +8,8 @@ mode = "night"           # day | night
 # text = "#15101A"     # moved in lightness, never in hue, until it reads
 # accent = "#6F1FD0"   # the same as lettering; exact as a fill
 from_picture = false   # true: swirl and accent are those of the picture on the wallpaper, and the next one brings its own
+swirl = ["#771ED1", "#0AB7D6", "#E8C636", "#13C826"]
+accent = "#7A1AFF"
 # apply = ""           # a command of your own that runs after a change of them, see docs/colors.md; empty: none
 # "save as preset" in the color menu adds these at the end of the file, 32 at most. Rename or
 # delete them there; a color that is left out is the design's.
@@ -18,7 +20,7 @@ from_picture = false   # true: swirl and accent are those of the picture on the 
 # accent = "#6F1FD0"
 
 [apps]                 # these programs get the colors above; the color menu writes both, docs/colors.md says which files change
-follow = []  # one that is not listed has its own colors again
+follow = ["gtk", "qt", "kitty", "vscode"]  # one that is not listed has its own colors again
 editors_dark = true    # kitty and vs code keep their dark ground by day
 
 [swirl]
@@ -144,3 +146,12 @@ pam = "hyprlock"       # the PAM service that checks the password of hyprshell l
 info = ["cpu", "gpu", "mem", "bat"]  # the readings under the clock, in this order; also "temp", which takes the place of bat on a machine without a battery
 media = true           # what plays, with its controls; false: no plate, and no player is asked
 shapes = "all"         # what stands for the letters of the password, or a list of names: blob splat puddle drip bean pair trio clover petal slab leaf tri kite hex star burst arch pill step cross
+
+[[colors.preset]]
+name = "preset 1"
+swirl = ["#771ED1", "#0AB7D6", "#E8C636", "#13C826"]
+
+[[colors.preset]]
+name = "preset 2"
+swirl = ["#771ED1", "#0AB7D6", "#E8C636", "#13C826"]
+accent = "#7A1AFF"
