@@ -19,15 +19,11 @@ hl.config({
 
     general = {
         -- Gaps and border
-        gaps_in = 4,
-        gaps_out = 5,
+        gaps_in = 3,
+        gaps_out = 6,
         gaps_workspaces = 50,
 
         border_size = 1,
-        col = {
-            active_border = "rgba(0DB7D455)",
-            inactive_border = "rgba(31313600)",
-        },
         resize_on_border = true,
 
         no_focus_fallback = true,
@@ -55,33 +51,9 @@ hl.config({
         rounding_power = 2,
         rounding = 18,
 
-        blur = {
-            enabled = true,
-            xray = true,
-            special = false,
-            new_optimizations = true,
-            size = 10,
-            passes = 3,
-            brightness = 1,
-            noise = 0.05,
-            contrast = 0.89,
-            vibrancy = 0.5,
-            vibrancy_darkness = 0.5,
-            popups = false,
-            popups_ignorealpha = 0.6,
-            input_methods = true,
-            input_methods_ignorealpha = 0.8,
-        },
-
-        shadow = {
-            enabled = true,
-            range = 50,
-            offset = "0 4",
-            -- general.conf had `render_power = 10`, but 0.57.1 rejects values above 4
-            -- ("value 10 is more than the maximum of 4"); 4 is the highest accepted value.
-            render_power = 4,
-            color = "rgba(00000027)",
-        },
+        -- The design is flat: no blur, no shadows
+        blur = { enabled = false },
+        shadow = { enabled = false },
 
         -- Dim
         dim_inactive = true,
@@ -94,40 +66,32 @@ hl.config({
     },
 })
 
--- Curves (must be defined before the hl.animation calls that use them)
--- hyprlang `bezier = name, x0, y0, x1, y1`
-hl.curve("expressiveFastSpatial",    { type = "bezier", points = { { 0.42, 1.67 }, { 0.21, 0.90 } } })
-hl.curve("expressiveSlowSpatial",    { type = "bezier", points = { { 0.39, 1.29 }, { 0.35, 0.98 } } })
-hl.curve("expressiveDefaultSpatial", { type = "bezier", points = { { 0.38, 1.21 }, { 0.22, 1.00 } } })
-hl.curve("emphasizedDecel",          { type = "bezier", points = { { 0.05, 0.7 },  { 0.1, 1 } } })
-hl.curve("emphasizedAccel",          { type = "bezier", points = { { 0.3, 0 },     { 0.8, 0.15 } } })
-hl.curve("standardDecel",            { type = "bezier", points = { { 0, 0 },       { 0, 1 } } })
-hl.curve("menu_decel",               { type = "bezier", points = { { 0.1, 1 },     { 0, 1 } } })
-hl.curve("menu_accel",               { type = "bezier", points = { { 0.52, 0.03 }, { 0.72, 0.08 } } })
-hl.curve("stall",                    { type = "bezier", points = { { 1, -0.1 },    { 0.7, 0.85 } } })
+-- hyprshell's four curves (docs/design/starter/motion.rs), defined before the animations that use them
+hl.curve("fast", { type = "bezier", points = { { 0.12, 0.8 },  { 0.2, 1 } } })
+hl.curve("slow", { type = "bezier", points = { { 0.35, 0.55 }, { 0.2, 1 } } })
+hl.curve("out",  { type = "bezier", points = { { 0.5, 0 },     { 0.9, 0.5 } } })
+hl.curve("shut", { type = "bezier", points = { { 0.5, 0 },     { 0.6, 1 } } })
 
--- Configs
--- hyprlang `animation = leaf, enabled, speed, bezier[, style]`
+-- A speed of 1 is 100 ms. What you use is fast, what you look at is slow.
 -- windows
-hl.animation({ leaf = "windowsIn",   enabled = true, speed = 3,  bezier = "emphasizedDecel", style = "popin 80%" })
-hl.animation({ leaf = "fadeIn",      enabled = true, speed = 3,  bezier = "emphasizedDecel" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2,  bezier = "emphasizedDecel", style = "popin 90%" })
-hl.animation({ leaf = "fadeOut",     enabled = true, speed = 2,  bezier = "emphasizedDecel" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 3,  bezier = "emphasizedDecel", style = "slide" })
-hl.animation({ leaf = "border",      enabled = true, speed = 10, bezier = "emphasizedDecel" })
--- layers
-hl.animation({ leaf = "layersIn",  enabled = true, speed = 2.7, bezier = "emphasizedDecel", style = "popin 93%" })
-hl.animation({ leaf = "layersOut", enabled = true, speed = 2.4, bezier = "menu_accel",      style = "popin 94%" })
--- fade
-hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 0.5, bezier = "menu_decel" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 2.7, bezier = "stall" })
--- workspaces
-hl.animation({ leaf = "workspaces", enabled = true, speed = 7, bezier = "menu_decel", style = "slide" })
--- # specialWorkspace
-hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 2.8, bezier = "emphasizedDecel", style = "slidevert" })
-hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 1.2, bezier = "emphasizedAccel", style = "slidevert" })
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 2, bezier = "fast", style = "popin 90%" })
+hl.animation({ leaf = "fadeIn",      enabled = true, speed = 2, bezier = "fast" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1, bezier = "out",  style = "popin 95%" })
+hl.animation({ leaf = "fadeOut",     enabled = true, speed = 1, bezier = "out" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "fast", style = "slide" })
+hl.animation({ leaf = "border",      enabled = true, speed = 4, bezier = "slow" })
+-- layers of other programs; hyprshell moves its own
+hl.animation({ leaf = "layersIn",      enabled = true, speed = 2, bezier = "fast", style = "popin 95%" })
+hl.animation({ leaf = "layersOut",     enabled = true, speed = 1, bezier = "out",  style = "popin 95%" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1, bezier = "fast" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1, bezier = "out" })
+-- workspaces: the old one shuts, the new one slides in over it. The border surges with it, see slate.lua
+hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 4.2, bezier = "slow", style = "slidefade 25%" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 2,   bezier = "shut", style = "slidefade 25%" })
+hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 2.8, bezier = "fast", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 1,   bezier = "out",  style = "slidevert" })
 -- zoom
-hl.animation({ leaf = "zoomFactor", enabled = true, speed = 3, bezier = "standardDecel" })
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 3, bezier = "fast" })
 
 hl.config({
     input = {

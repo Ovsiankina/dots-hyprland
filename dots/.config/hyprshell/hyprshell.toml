@@ -8,7 +8,7 @@ mode = "night"           # day | night
 # text = "#15101A"     # moved in lightness, never in hue, until it reads
 # accent = "#6F1FD0"   # the same as lettering; exact as a fill
 from_picture = false   # true: swirl and accent are those of the picture on the wallpaper, and the next one brings its own
-# apply = ""           # a command of your own that runs after a change of them, see docs/colors.md; empty: none
+apply = "hyprctl eval slate()"  # a command of your own that runs after a change of them, see docs/colors.md; here: Hyprland's borders, hypr/hyprland/slate.lua
 # "save as preset" in the color menu adds these at the end of the file, 32 at most. Rename or
 # delete them there; a color that is left out is the design's.
 # [[colors.preset]]

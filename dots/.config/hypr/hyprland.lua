@@ -16,6 +16,7 @@ require("hyprland.execs")
 require("hyprland.general")
 require("hyprland.rules")
 require("hyprland.colors")
+require("hyprland.slate") -- after colors: hyprshell's colors win over matugen's
 require("hyprland.keybinds")
 
 -- Custom
