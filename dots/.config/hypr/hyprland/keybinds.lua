@@ -29,6 +29,7 @@ hl.bind("SUPER + A", shell("ask"), { description = "Ask" }) -- [hyprshell]
 hl.bind("SUPER + B", shell("ask"), { description = "Ask" })
 hl.bind("SUPER + O", shell("ask"), { description = "Ask" })
 hl.bind("SUPER + N", shell("control"), { description = "Control menu" }) -- [hyprshell]
+hl.bind("SUPER + C", shell("control"), { description = "Control menu" })
 hl.bind("SUPER + G", shell("game"), { description = "Game menu" }) -- [hyprshell]
 hl.bind("SUPER + K", shell("keyboard"), { description = "On-screen keyboard" }) -- [hyprshell]
 hl.bind("CTRL + SUPER + T", shell("wallpaper"), { description = "Wallpaper menu" }) -- [hyprshell]
