@@ -121,9 +121,8 @@ git -C ~/dotfiles diff -- dots/
 git -C ~/dotfiles checkout -- dots/    # discards the adopted content
 ```
 
-**Directories that are copies, not links.** Some are deleted deliberately in
-`main.sh` (`~/.config/quickshell`, `~/.config/hypr`) so stow can link the repo
-versions, which have their submodules properly checked out.
+**Directories that are copies, not links.** `main.sh` deletes `~/.config/hypr`
+deliberately so stow can link the repo version.
 
 ## Note on runtime state
 

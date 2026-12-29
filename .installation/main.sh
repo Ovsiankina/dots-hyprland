@@ -167,18 +167,13 @@ install_ovsiankina_AUR_meta_packages() {
 }
 
 install_illogical_impulse_meta_packages() {
-	metapkgs=(./arch-packages/illogical-impulse/ii-{audio,backlight,basic,fonts-themes,kde,portal,python,screencapture,toolkit,quickshell-git,widgets,hyprland,microtex-git})
+	metapkgs=(./arch-packages/illogical-impulse/ii-{audio,backlight,basic,fonts-themes,kde,portal,python,screencapture,toolkit,widgets,hyprland,microtex-git})
 
 	for i in "${metapkgs[@]}"; do
 		metainstallflags="--needed"
 		$ask && showfun install-local-pkgbuild || metainstallflags="$metainstallflags --noconfirm"
 		v install-local-pkgbuild "$i" "$metainstallflags"
 	done
-}
-
-install_illogical_impulse_python_packages() {
-	showfun install-python-packages
-	v install-python-packages
 }
 
 install_depedencies() {
@@ -204,7 +199,6 @@ install_depedencies() {
 	v install_rustup
 	v install_tmux_plugins
 	v install_qwerty_fr
-	install_illogical_impulse_python_packages
 }
 
 setup_user_grp() {
@@ -216,7 +210,7 @@ setup_user_grp() {
 
 sync_end4_upstream() {
 	# Sync tracked files from end-4 fork into dotfiles BEFORE stow runs.
-	# This ensures quickshell/ii and other tracked upstream configs
+	# This ensures the tracked upstream configs
 	# are up to date in ~/dotfiles/ so stow symlinks the right thing.
 	local sync_script="$SCRIPT_DIR/scriptdata/end4-sync.sh"
 

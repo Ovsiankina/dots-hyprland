@@ -12,7 +12,6 @@ depends=(
 	hyprlock
 	hyprpicker
 	nm-connection-editor
-	quickshell-git
 	translate-shell
 	wlogout
 )

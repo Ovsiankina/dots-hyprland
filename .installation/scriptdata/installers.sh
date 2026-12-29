@@ -22,18 +22,6 @@ install-yay() {
 	rm -rf /tmp/buildyay
 }
 
-# Both for Arch(based) and other distros.
-install-python-packages() {
-	UV_NO_MODIFY_PATH=1
-	ILLOGICAL_IMPULSE_VIRTUAL_ENV=$XDG_STATE_HOME/quickshell/.venv
-	x mkdir -p $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)
-	# we need python 3.12 https://github.com/python-pillow/Pillow/issues/8089
-	x uv venv --prompt .venv $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV) -p 3.12
-	x source $(eval echo $ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate
-	x uv pip install -r scriptdata/requirements.txt
-	x deactivate # We don't need the virtual environment anymore
-}
-
 # Only for Arch(based) distro.
 handle-deprecated-dependencies() {
 	printf "\e[36m[$0]: Removing deprecated dependencies:\e[0m\n"

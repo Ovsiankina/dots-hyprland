@@ -17,9 +17,7 @@ DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 
 # source (relative to clone) : destination (relative to dotfiles)
 SYNC_TARGETS=(
-	"dots/.config/quickshell/ii/:.config/quickshell/"
 	"dots/.config/matugen/:.config/matugen/"
-	"dots/.config/kde-material-you-colors/:.config/kde-material-you-colors/"
 	"dots/.config/fuzzel/:.config/fuzzel/"
 	"dots/.config/mpv/:.config/mpv/"
 	"dots/.config/wlogout/:.config/wlogout/"

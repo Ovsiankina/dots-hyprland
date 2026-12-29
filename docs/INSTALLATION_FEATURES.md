@@ -75,7 +75,7 @@ This document lists all packages, applications, and configurations that will be 
 |-------|---------|:---:|----------|---------|
 | [ ] | **wireplumber** | ✓ | Audio | PipeWire session manager |
 | [ ] | **pipewire-pulse** | ✗ | Audio | PulseAudio compatibility layer |
-| [ ] | **cava** | ✗ | Audio | Audio visualizer (Quickshell widget) |
+| [ ] | **cava** | ✗ | Audio | Audio visualizer |
 | [ ] | **pavucontrol-qt** | ✗ | Audio | PulseAudio volume control (Qt) - incompatible with pipewire-pulse |
 | [ ] | **playerctl** | ✓ | Audio | Media player control |
 | [ ] | **libdbusmenu-gtk3** | ✓ | Audio | DBus menu support |
@@ -187,8 +187,8 @@ This document lists all packages, applications, and configurations that will be 
 
 | Want? | Package | Also in my-scripts? | Category | Purpose |
 |-------|---------|:---:|----------|---------|
-| [ ] | **qt6-base** | ✓ | Libraries | Qt6 core libraries (Quickshell) |
-| [ ] | **qt6-declarative** | ✓ | Libraries | Qt6 QML support (Quickshell) |
+| [ ] | **qt6-base** | ✓ | Libraries | Qt6 core libraries |
+| [ ] | **qt6-declarative** | ✓ | Libraries | Qt6 QML support |
 | [ ] | **qt6-5compat** | ✓ | Libraries | Qt6 backwards compatibility |
 | [ ] | **qt6-svg** | ✓ | Libraries | SVG support |
 | [ ] | **qt6-wayland** | ✓ | Libraries | Wayland support for Qt6 |
@@ -217,8 +217,6 @@ This document lists all packages, applications, and configurations that will be 
 
 | Want? | Package | Also in my-scripts? | Category | Purpose |
 |-------|---------|:---:|----------|---------|
-| [ ] | **illogical-impulse-quickshell-git** | ✗ | Main UI | Custom Quickshell build (pinned commit) with II configs |
-| [ ] | **quickshell-git** | ✗ | Main UI | Quickshell from AUR (used in my-scripts) |
 | [ ] | **illogical-impulse-microtex-git** | ✓ | Utilities | LaTeX renderer (installed to /opt/MicroTeX) |
 | [ ] | **illogical-impulse-oneui4-icons-git** | ✗ | Icons | OneUI4 icon theme (deprecated in end4, present in my-scripts) |
 
@@ -239,7 +237,6 @@ These configuration files will be copied to your system:
 | Want? | File/Directory | Location | Purpose |
 |-------|----------------|----------|---------|
 | [ ] | **hyprshell** | `~/.config/hyprshell/` | The desktop shell in use: config, and its source as a submodule |
-| [ ] | **Quickshell** | `~/.config/quickshell/` | The shell before it, installed and not started |
 | [ ] | **Hyprland** | `~/.config/hypr/` | Window manager and keybinds config |
 | [ ] | **Fish** | `~/.config/fish/` | Shell configuration and aliases |
 | [ ] | **Kitty** | `~/.config/kitty/` | Terminal emulator config |
@@ -285,7 +282,6 @@ The installation runs 3 main phases:
 You can skip individual configurations with flags like:
 - `--skip-fish` - Skip Fish shell config
 - `--skip-hyprland` - Skip Hyprland config
-- `--skip-quickshell` - Skip Quickshell config
 - `--skip-fontconfig` - Skip fontconfig
 - `--skip-miscconf` - Skip all other configs
 - `--core` - Alias for skipping most optional configs
@@ -298,7 +294,7 @@ You can skip individual configurations with flags like:
 - **Total Package Groups**: 11 meta packages
 - **Total Individual Packages**: 100+ packages
 - **Total Configuration Modules**: 15+ config directories
-- **Special Builds**: 2 (Quickshell, MicroTeX)
+- **Special Builds**: 1 (MicroTeX)
 - **Optional Components**: Multiple (can be skipped via flags)
 
 ---
@@ -314,7 +310,6 @@ Use `--core` flag to skip:
 
 ### For Terminal-Only
 Skip:
-- `--skip-quickshell` (the main UI)
 - `--skip-hyprland` (if not using Wayland)
 
 ### For Alternative Shell
@@ -327,11 +322,9 @@ Skip:
 
 - **Fish Shell**: Configured by default but can be skipped
 - **Foot Terminal**: No dedicated config, kitty is the primary terminal
-- **Quickshell**: Custom UI framework for the panel/widgets (requires Qt6)
 - **MicroTeX**: Optional LaTeX renderer, installed to `/opt/MicroTeX`
 - **Google Sans Flex Font**: Downloaded during installation (not available on Fedora)
 - **Plasma Browser Integration**: Optional, adds ~600MB if KDE not installed
-- **Python Virtual Environment**: Python packages installed to `~/.local/state/quickshell/.venv`
 
 ---
 

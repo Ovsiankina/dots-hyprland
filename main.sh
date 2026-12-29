@@ -76,7 +76,6 @@ install_archmage() {
 
 install_hyprshell() {
 	# The desktop shell: a Rust program, built from its submodule into ~/.cargo/bin.
-	# Quickshell stays installed and is not started: see hypr/hyprland/execs.lua.
 	printf "${STY_CYAN}[$0]: Building hyprshell...${STY_RST}\n"
 	local src="$REPO_ROOT/dots/.config/hyprshell/source"
 	x cargo install --locked --path "$src/hyprshell"
@@ -264,7 +263,6 @@ main() {
 	# so stow can replace them with symlinks to the repo (which has
 	# properly checked-out submodules like shapes/).
 	printf "${STY_CYAN}[$0]: Cleaning copied configs so stow can symlink from repo...${STY_RST}\n"
-	rm -rf "$HOME/.config/quickshell"
 	rm -rf "$HOME/.config/hypr"
 
 	# Step 3: Stow dotfiles

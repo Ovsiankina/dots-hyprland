@@ -165,19 +165,6 @@ This is what needs to be re-implemented / ported when switching to a fork of end
 | `python-gpustat` | AUR | GPU load monitor |
 | `python-pywal16` | AUR | Generate colorschemes from images |
 
-#### Python venv packages (installed via uv into `~/.local/state/quickshell/.venv`)
-
-| Package | Purpose |
-|---------|---------|
-| `pillow` | Image processing |
-| `pywayland` | Wayland protocol bindings |
-| `psutil` | Process and system utilities |
-| `materialyoucolor` | Material You color extraction |
-| `libsass` | SASS compiler |
-| `material-color-utilities` | Google Material color utilities |
-| `setproctitle` | Set process title |
-| `build`, `setuptools-scm`, `wheel` | Build tools |
-
 ---
 
 ## Rust Ecosystem

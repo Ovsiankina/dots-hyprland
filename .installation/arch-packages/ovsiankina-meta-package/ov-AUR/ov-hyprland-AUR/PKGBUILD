@@ -11,6 +11,5 @@ depends=(
 	xwayland-run         # Utilities for running Xwayland
 
 	## -------------------- No longer used --------------------
-	# quickshell-git     # Already installed by end4's setup
 	# ags-hyprpanel-git  # Bar/Panel for Hyprland with extensive customizability | Hyprland
 )
