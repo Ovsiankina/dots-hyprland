@@ -48,22 +48,6 @@ function zvm_after_select_vi_mode() {
     # esac
 }
 
-function ov() {
-    local QS_PKGBUILD_DIR="$HOME/dotfiles/.installation/arch-packages/illogical-impulse/ii-quickshell-git"
-
-    case "$1" in
-        --rebuild-qs|-rqs)
-            echo "==> Rebuilding illogical-impulse-quickshell-git..."
-            (cd "$QS_PKGBUILD_DIR" && makepkg -si)
-            ;;
-        *)
-            echo "ov: unknown option '$1'"
-            echo "Usage: ov [--rebuild-qs|-rqs]"
-            return 1
-            ;;
-    esac
-}
-
 # ── Syu ─────────────────────────────────────────────
 # Update everything: system pkgs + tools installed outside pacman.
 # Each step runs even if an earlier one fails; failures are listed at the end.

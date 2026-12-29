@@ -1,8 +1,7 @@
 -- Lua port of hyprland/keybinds.conf (Hyprland 0.57.1).
 -- The shell is hyprshell (~/.config/hyprshell); its keys call `hyprshellctl`. `hyprshellctl keys` lists every bind.
--- NOTE: keybinds.conf stays on disk untouched, with the keys of Quickshell: only Quickshell's cheatsheet reads it.
 --
--- `-- [hidden]` and `-- #!` were for Quickshell's cheatsheet. hyprshell's shows the lines with `-- [hyprshell]`.
+-- hyprshell's keys card shows the lines with `-- [hyprshell]`.
 --
 -- Old hyprland.conf header (ported here):
 --   exec = hyprctl dispatch submap global # DO NOT REMOVE THIS OR YOU WON'T BE ABLE TO USE ANY KEYBIND
@@ -119,7 +118,6 @@ hl.bind("XF86AudioMicMute", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { lo
 hl.bind("SUPER + ALT + M", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true, description = "Toggle mic" }) -- [hidden]
 
 -- ##! Utilities
--- bind = Super+Shift, T,exec, qs -c $qsConfig ipc call TEST_ALIVE || pidof slurp || grim -g "$(slurp $SLURP_ARGS)" "/tmp/ocr_image.png" && tesseract "/tmp/ocr_image.png" stdout -l $(tesseract --list-langs | awk 'NR>1{print $1}' | tr '\\n' '+' | sed 's/\\+$/\\n/') | wl-copy && rm "/tmp/ocr_image.png" # [hidden]
 -- Color picker
 hl.bind("SUPER + SHIFT + C", exec("hyprpicker -a"), { description = "Color picker" }) -- Pick color (Hex) >> clipboard
 -- Fullscreen screenshot
@@ -127,10 +125,6 @@ hl.bind("Print", exec("grim - | wl-copy"), { locked = true }) -- Screenshot >> c
 hl.bind("CTRL + Print", exec([[mkdir -p $(xdg-user-dir PICTURES)/Screenshots && grim $(xdg-user-dir PICTURES)/Screenshots/Screenshot_"$(date '+%Y-%m-%d_%H.%M.%S')".png]]), { locked = true, non_consuming = true }) -- Screenshot >> clipboard & file (file)
 hl.bind("CTRL + Print", exec("grim - | wl-copy"), { locked = true, non_consuming = true }) -- [hidden] Screenshot >> clipboard & file (clipboard)
 -- Recording stuff (hyprshell records, see the top)
--- bindl = Super+Shift, R, exec, qs -c $qsConfig ipc call TEST_ALIVE || ~/.config/quickshell/$qsConfig/scripts/videos/record.sh # [hidden] Record region (no sound) (fallback)
--- bindl = Super+Alt, R, global, quickshell:regionRecord # [hidden] Record region (no sound)
--- bindl = Super+Alt, R, exec, qs -c $qsConfig ipc call TEST_ALIVE || ~/.config/quickshell/$qsConfig/scripts/videos/record.sh # [hidden] Record region (no sound) (fallback)
--- bindl = Ctrl+Alt, R, exec, ~/.config/quickshell/$qsConfig/scripts/videos/record.sh --fullscreen # [hidden] Record screen (no sound)
 -- AI
 hl.bind("SUPER + SHIFT + ALT + mouse:273", exec("~/.config/hypr/hyprland/scripts/ai/primary-buffer-query.sh"), { description = "Generate AI summary for selected text" }) -- [hidden] AI summary for selected text
 

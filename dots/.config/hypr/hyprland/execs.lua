@@ -6,9 +6,7 @@ hl.on("hyprland.start", function()
     -- Bar, wallpaper
     hl.exec_cmd("~/.config/hypr/hyprland/scripts/start_geoclue_agent.sh")
     hl.exec_cmd("hyprshell")
-    -- Quickshell, the shell before it (its files stay in ~/.config/quickshell). One of the two, never both:
-    -- hl.exec_cmd("qs -c ii &")
-    hl.exec_cmd("hyprsunset --identity") -- night light and gamma of the control menu; Quickshell started it itself
+    hl.exec_cmd("hyprsunset --identity") -- night light and gamma of the control menu
     hl.exec_cmd("~/.config/hypr/custom/scripts/__restore_video_wallpaper.sh")
 
     -- Core components (authentication, lock screen, notification daemon)
@@ -27,8 +25,4 @@ hl.on("hyprland.start", function()
 
     -- Cursor
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
-
-    -- Fix dock pinned apps not launching properly (https://github.com/end-4/dots-hyprland/issues/2200)
-    -- This causes https://github.com/end-4/dots-hyprland/issues/2427
-    -- hl.exec_cmd("sleep 3.5 && hyprctl reload && sleep 0.5 && touch ~/.config/quickshell/ii/shell.qml")
 end)

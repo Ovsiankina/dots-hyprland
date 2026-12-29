@@ -13,10 +13,5 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("XDG_MENU_PREFIX", "plasma-")
 
--- ######## Virtual envrionment #########
--- Kept as the literal "~/..." string, exactly as in env.conf (hyprlang did not expand `~`
--- either); the consumers (quickshell scripts) expand it themselves.
-hl.env("ILLOGICAL_IMPULSE_VIRTUAL_ENV", "~/.local/state/quickshell/.venv")
-
 -- ######## Terminal application #########
 hl.env("TERMINAL", "kitty -1")

@@ -1,10 +1,7 @@
 -- See https://wiki.hypr.land/configuring/basics/binds/
--- (examples assume: local vars = require("hyprland.variables"))
 -- Lua form: hl.bind("MOD + MOD + KEY", hl.dsp.exec_cmd("..."), { description = "..." })
--- NOTE: the quickshell cheatsheet still parses custom/keybinds.conf (hyprlang syntax), not this file.
 --!
 ---! User
--- hl.bind("Ctrl + Super + Slash", hl.dsp.exec_cmd("xdg-open ~/.config/illogical-impulse/config.json")) -- Edit shell config
 -- hl.bind("Ctrl + Super + Alt + Slash", hl.dsp.exec_cmd("xdg-open ~/.config/hypr/custom/keybinds.lua")) -- Edit extra keybinds
 
 ---! Apps
@@ -17,7 +14,6 @@
 -- hl.bind("Ctrl + Super + Shift + Alt + W", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "wps" "onlyoffice-desktopeditors" "libreoffice"]])) -- Office software
 -- hl.bind("Super + X", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "kate" "gnome-text-editor" "emacs"]])) -- Text editor
 -- hl.bind("Ctrl + Super + V", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "pavucontrol-qt" "pavucontrol"]])) -- Volume mixer
--- hl.bind("Super + I", hl.dsp.exec_cmd([[XDG_CURRENT_DESKTOP=gnome ~/.config/hypr/hyprland/scripts/launch_first_available.sh "qs -p ~/.config/quickshell/]] .. vars.qsConfig .. [[/settings.qml" "systemsettings" "gnome-control-center" "better-control"]])) -- Settings app
 -- hl.bind("Ctrl + Shift + Escape", hl.dsp.exec_cmd([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "gnome-system-monitor" "plasma-systemmonitor --page-name Processes" "command -v btop && kitty -1 fish -c btop"]])) -- Task manager
 
 -- Add stuff here

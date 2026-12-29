@@ -5,7 +5,6 @@
 __pycache__/
 *.py[cod]
 
-/dots/.config/quickshell/ii/.qmlls.ini
 
 # exp-update
 /.update-lock
@@ -59,4 +58,3 @@ dots/.config/hyprshell/notes.txt
 .installation/arch-packages/**/src/
 .installation/arch-packages/**/pkg/
 .installation/arch-packages/**/*.pkg.tar.*
-.installation/arch-packages/illogical-impulse/ii-quickshell-git/quickshell/
