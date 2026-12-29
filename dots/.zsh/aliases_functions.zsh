@@ -63,3 +63,23 @@ function ov() {
             ;;
     esac
 }
+
+# ── Syu ─────────────────────────────────────────────
+# Update everything: system pkgs + tools installed outside pacman.
+# Each step runs even if an earlier one fails; failures are listed at the end.
+Syu() {
+  local failed=()
+  _syu() { local name=$1; shift; echo "\n==> $name"; "$@" || failed+=("$name"); }
+
+  _syu "yay (pacman + AUR)" yay -Syu
+  _syu "rustup" rustup update
+  # crates.io installs only; path installs (c4izer) are handled below
+  _syu "cargo installs" cargo install $(cargo install --list | awk '/^[^ ].*:$/ && !/\(/ {print $1}')
+  _syu "c4izer pull" git -C ~/Projects/c4izer pull --ff-only
+  _syu "c4izer install" cargo install --path ~/Projects/c4izer/crates/editor
+  _syu "uv tools" uv tool upgrade --all
+  _syu "npm globals" npm update -g
+
+  unfunction _syu
+  (( ${#failed} )) && echo "\n==> FAILED: ${failed[*]}" || echo "\n==> All updated"
+}
