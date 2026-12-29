@@ -1,4 +1,4 @@
--- The colors of hyprshell on Hyprland, and the surge of the border on a change of workspace.
+-- The colors of hyprshell on Hyprland, and its swirl as the border: still, until the workspace changes.
 -- They are read from hyprshell's own config. `[colors] apply` there calls slate() after a change.
 
 local CONFIG = os.getenv("HYPRSHELL_CONFIG")
@@ -6,9 +6,10 @@ local CONFIG = os.getenv("HYPRSHELL_CONFIG")
 
 -- What hyprshell uses without colors of the user's own: docs/design/tokens/tokens.json
 local STOCK = {
-    day   = { accent = "6F1FD0", ground = "DFDEC0", slit = "CFCDAA" },
-    night = { accent = "8A3FF0", ground = "17121F", slit = "43374F" },
+    day   = { ground = "DFDEC0", slit = "CFCDAA" },
+    night = { ground = "17121F", slit = "43374F" },
 }
+local INKS = { "6F1FD0", "12B5CE", "FFD91F", "ECE8CB" } -- most to least
 
 local function colors()
     local own, section = {}, nil
@@ -23,31 +24,47 @@ local function colors()
     local stock = STOCK[(own.mode or ""):match("^[\"'](%a+)")] or STOCK.day
     local inks = {}
     for ink in (own.swirl or ""):gmatch("#(%x%x%x%x%x%x)") do inks[#inks + 1] = ink end
-    return {
-        accent = (own.accent or ""):match("#(%x%x%x%x%x%x)") or stock.accent,
-        ground = stock.ground,
-        slit = stock.slit,
-        swirl_2 = inks[2] or "12B5CE",
-    }
+    return { ground = stock.ground, slit = stock.slit, inks = #inks == 4 and inks or INKS }
 end
 
 local function rgb(hex) return "rgb(" .. hex .. ")" end
 
+local STEP_MS, STEPS = 42, 14 -- the 24 frames per second of the swirl, for 0.6 s
+local c, angle, left = nil, 45, 0
+
+local function paint()
+    local a, b, d, e = rgb(c.inks[1]), rgb(c.inks[2]), rgb(c.inks[3]), rgb(c.inks[4])
+    -- An ink twice in a row is a band of it. Hyprland takes ten colors at most.
+    hl.config({ general = { col = { active_border = { colors = { a, a, a, b, b, d, d, e, a, a }, angle = angle } } } })
+end
+
 -- Global: hyprshell calls it through `hyprctl eval`
 function slate()
-    local c = colors()
+    c = colors()
     hl.config({
-        general = { col = { active_border = rgb(c.accent), inactive_border = rgb(c.slit) } },
+        general = { col = { inactive_border = rgb(c.slit) } },
         misc = { background_color = rgb(c.ground) },
     })
+    paint()
 end
 
 slate()
+
+-- Fast at first, then it settles
+local function turn()
+    angle = (angle + 2 * left) % 360
+    left = left - 1
+    paint()
+    if left > 0 then hl.timer(turn, { timeout = STEP_MS, type = "oneshot" }) end
+end
 
 -- Hyprland does not send this event for a workspace another monitor already shows.
 -- hyprshell's game mode turns `animations.enabled` off.
 hl.on("workspace.active", function()
     if not hl.get_config("animations.enabled") then return end
-    hl.config({ general = { col = { active_border = rgb(colors().swirl_2) } } })
-    hl.timer(slate, { timeout = 160, type = "oneshot" })
+    local turning = left > 0
+    left = STEPS
+    if turning then return end
+    c = colors() -- a change of the inks alone does not run `apply`
+    turn()
 end)

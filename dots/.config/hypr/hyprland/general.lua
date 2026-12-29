@@ -66,11 +66,10 @@ hl.config({
     },
 })
 
--- hyprshell's four curves (docs/design/starter/motion.rs), defined before the animations that use them
+-- Three of hyprshell's curves (docs/design/starter/motion.rs), defined before the animations that use them
 hl.curve("fast", { type = "bezier", points = { { 0.12, 0.8 },  { 0.2, 1 } } })
 hl.curve("slow", { type = "bezier", points = { { 0.35, 0.55 }, { 0.2, 1 } } })
 hl.curve("out",  { type = "bezier", points = { { 0.5, 0 },     { 0.9, 0.5 } } })
-hl.curve("shut", { type = "bezier", points = { { 0.5, 0 },     { 0.6, 1 } } })
 
 -- A speed of 1 is 100 ms. What you use is fast, what you look at is slow.
 -- windows
@@ -79,15 +78,14 @@ hl.animation({ leaf = "fadeIn",      enabled = true, speed = 2, bezier = "fast" 
 hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1, bezier = "out",  style = "popin 95%" })
 hl.animation({ leaf = "fadeOut",     enabled = true, speed = 1, bezier = "out" })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "fast", style = "slide" })
-hl.animation({ leaf = "border",      enabled = true, speed = 4, bezier = "slow" })
+hl.animation({ leaf = "border",      enabled = false }) -- slate.lua turns it itself
 -- layers of other programs; hyprshell moves its own
 hl.animation({ leaf = "layersIn",      enabled = true, speed = 2, bezier = "fast", style = "popin 95%" })
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1, bezier = "out",  style = "popin 95%" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1, bezier = "fast" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1, bezier = "out" })
--- workspaces: the old one shuts, the new one slides in over it. The border surges with it, see slate.lua
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 4.2, bezier = "slow", style = "slidefade 25%" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 2,   bezier = "shut", style = "slidefade 25%" })
+-- workspaces: a plain slide, no fade. The border turns with it, see slate.lua
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4.2, bezier = "slow", style = "slide" })
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 2.8, bezier = "fast", style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 1,   bezier = "out",  style = "slidevert" })
 -- zoom
