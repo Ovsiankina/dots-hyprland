@@ -19,6 +19,10 @@ depends=(
 	qt5-wayland  # Qt5 Wayland support
 	upower       # Power device daemon
 
+	## -------------------- hyprshell (what end4's packages do not bring) --------------------
+	pacman-contrib     # checkupdates, for the updates in the bar
+	tesseract-data-deu # Text recognition in German
+
 	## -------------------- No longer used --------------------
 	# notification-daemon # Desktop notifications service | Audio/Video
 	# swww                 # Animated wallpapers for Wayland | Wayland

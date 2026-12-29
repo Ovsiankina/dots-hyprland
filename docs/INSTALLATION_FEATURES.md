@@ -238,7 +238,8 @@ These configuration files will be copied to your system:
 
 | Want? | File/Directory | Location | Purpose |
 |-------|----------------|----------|---------|
-| [ ] | **Quickshell** | `~/.config/quickshell/` | Custom panel/shell configuration |
+| [ ] | **hyprshell** | `~/.config/hyprshell/` | The desktop shell in use: config, and its source as a submodule |
+| [ ] | **Quickshell** | `~/.config/quickshell/` | The shell before it, installed and not started |
 | [ ] | **Hyprland** | `~/.config/hypr/` | Window manager and keybinds config |
 | [ ] | **Fish** | `~/.config/fish/` | Shell configuration and aliases |
 | [ ] | **Kitty** | `~/.config/kitty/` | Terminal emulator config |

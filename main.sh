@@ -74,6 +74,15 @@ install_archmage() {
 	printf "${STY_CYAN}[$0]: archmage installed to /usr/bin/archmage${STY_RST}\n"
 }
 
+install_hyprshell() {
+	# The desktop shell: a Rust program, built from its submodule into ~/.cargo/bin.
+	# Quickshell stays installed and is not started: see hypr/hyprland/execs.lua.
+	printf "${STY_CYAN}[$0]: Building hyprshell...${STY_RST}\n"
+	local src="$REPO_ROOT/dots/.config/hyprshell/source"
+	x cargo install --locked --path "$src/hyprshell"
+	x cargo install --locked --path "$src/hyprshellctl"
+}
+
 install_zsh_default() {
 	printf "${STY_CYAN}[$0]: Setting ZSH as default shell...${STY_RST}\n"
 	v chsh -s "$(which zsh)"
@@ -248,6 +257,7 @@ main() {
 	v install_qwerty_fr
 	v install_npm_globals
 	v install_archmage
+	v install_hyprshell
 	v install_zsh_default
 
 	# Clean up directories that end4's installer copied as real files,
