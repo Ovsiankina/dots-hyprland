@@ -107,7 +107,7 @@ hl.bind("CTRL + SUPER + R", shell("restart", "hyprshell"), { description = "Rest
 hl.bind("SUPER + Period", shell("emoji", "~/.config/hypr/hyprland/scripts/fuzzel-emoji.sh copy"), { description = "Emoji" })
 hl.bind("SUPER + SHIFT + S", shell("snip", "hyprshot --freeze --clipboard-only --mode region --silent"), { description = "Picture of a part of the screen" })
 hl.bind("SUPER + SHIFT + D", shell("snip edit"), { description = "Part of the screen into Pinta" })
-hl.bind("SUPER + SHIFT + A", shell("snip search", "~/.config/hypr/hyprland/scripts/snip_to_search.sh"), { description = "Search for a part of the screen" })
+hl.bind("SUPER + SHIFT + A", shell("snip ask", "~/.config/hypr/hyprland/scripts/snip_to_search.sh"), { description = "Ask about a part of the screen" })
 -- OCR
 hl.bind("SUPER + SHIFT + T", shell("ocr"), { description = "Copy the text of a part of the screen" })
 hl.bind("SUPER + SHIFT + U", shell("ocr translate"), { description = "Translate a part of the screen" })
