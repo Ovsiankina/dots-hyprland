@@ -24,6 +24,10 @@ hl.config({
         gaps_workspaces = 50,
 
         border_size = 1,
+        col = {
+            active_border = "rgba(0DB7D455)",
+            inactive_border = "rgba(31313600)",
+        },
         resize_on_border = true,
 
         no_focus_fallback = true,
@@ -78,13 +82,13 @@ hl.animation({ leaf = "fadeIn",      enabled = true, speed = 2, bezier = "fast" 
 hl.animation({ leaf = "windowsOut",  enabled = true, speed = 1, bezier = "out",  style = "popin 95%" })
 hl.animation({ leaf = "fadeOut",     enabled = true, speed = 1, bezier = "out" })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "fast", style = "slide" })
-hl.animation({ leaf = "border",      enabled = false }) -- slate.lua turns it itself
+hl.animation({ leaf = "border",      enabled = true, speed = 10, bezier = "fast" })
 -- layers of other programs; hyprshell moves its own
 hl.animation({ leaf = "layersIn",      enabled = true, speed = 2, bezier = "fast", style = "popin 95%" })
 hl.animation({ leaf = "layersOut",     enabled = true, speed = 1, bezier = "out",  style = "popin 95%" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1, bezier = "fast" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1, bezier = "out" })
--- workspaces: a plain slide, no fade. The border turns with it, see slate.lua
+-- workspaces: a plain slide, no fade
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4.2, bezier = "slow", style = "slide" })
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 2.8, bezier = "fast", style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 1,   bezier = "out",  style = "slidevert" })
