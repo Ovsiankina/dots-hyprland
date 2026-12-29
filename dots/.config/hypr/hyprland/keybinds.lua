@@ -1,6 +1,6 @@
 -- Lua port of hyprland/keybinds.conf (Hyprland 0.57.1).
--- NOTE: keybinds.conf stays on disk untouched: quickshell's cheatsheet (HyprlandKeybinds.qml / get_keybinds.py)
--- still parses it. Keep both files in sync when changing binds.
+-- The shell is hyprshell (~/.config/hyprshell); its keys call `hyprshellctl`. `hyprshellctl keys` lists every bind.
+-- NOTE: keybinds.conf stays on disk untouched, with the keys of Quickshell: only Quickshell's cheatsheet reads it.
 --
 -- Lines ending with `-- [hidden]` won't be shown on cheatsheet
 -- Lines starting with `-- #!` are section headings
@@ -11,16 +11,14 @@
 -- -> every bind lives inside hl.define_submap("global", ...), and the "global" submap is entered on load
 --    (see the hl.on(...) calls at the bottom of this file).
 
-local vars = require("hyprland.variables")
-local qsConfig = vars.qsConfig
-
 local function exec(cmd) return hl.dsp.exec_cmd(cmd) end
-local function global(name) return hl.dsp.global(name) end
+-- A command of hyprshell. `fallback` runs when hyprshell does not.
+local function shell(cmd, fallback) return exec("hyprshellctl " .. cmd .. (fallback and " || " .. fallback or "")) end
 
 hl.define_submap("global", function()
 
 -- Basic window operations
-hl.bind("SUPER + M", hl.dsp.exit())
+hl.bind("SUPER + M", shell("quit", "wlogout -p layer-shell"), { description = "Quit menu" })
 hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + SHIFT + C", exec("hyprpicker -a"))
 
@@ -68,42 +66,30 @@ hl.bind("ALT + Tab", hl.dsp.window.bring_to_top()) -- [hidden] bring it to the t
 -- #!
 -- ##! Shell
 -- These absolutely need to be on top, or they won't work consistently
-hl.bind("SUPER + P", global("quickshell:searchToggle"), { description = "Toggle search" }) -- Toggle search (press variant; release events broken since Hyprland 0.55.3)
-hl.bind("SUPER + P", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || fuzzel")) -- [hidden] Launcher (fallback)
-hl.bind("catchall", global("quickshell:searchToggleReleaseInterrupt"), { ignore_mods = true, transparent = true, non_consuming = true }) -- [hidden] (key must be exactly "catchall" to be a catch-all; ignore_mods covers the old Super modifier)
-hl.bind("CTRL + Super_L", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("CTRL + Super_R", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse:272", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse:273", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse:274", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse:275", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse:276", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse:277", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse_up", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
-hl.bind("SUPER + mouse_down", global("quickshell:searchToggleReleaseInterrupt")) -- [hidden]
+hl.bind("SUPER + P", shell("run", "pkill fuzzel || fuzzel"), { description = "Run: apps, commands, sums, web" })
 
-hl.bind("Super_L", global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true }) -- [hidden]
-hl.bind("Super_R", global("quickshell:workspaceNumber"), { ignore_mods = true, transparent = true }) -- [hidden]
-hl.bind("SUPER + J", global("quickshell:overviewToggleRelease")) -- Toggle overview/launcher
-hl.bind("SUPER + Tab", global("quickshell:overviewToggle"), { description = "Toggle overview", long_press = true }) -- [hidden] Toggle overview/launcher (alt)
-hl.bind("SUPER + V", global("quickshell:overviewClipboardToggle"), { description = "Clipboard history >> clipboard" }) -- Clipboard history >> clipboard
-hl.bind("SUPER + E", global("quickshell:overviewEmojiToggle"), { description = "Emoji >> clipboard" }) -- Emoji >> clipboard
-hl.bind("SUPER + A", global("quickshell:sidebarLeftToggle")) -- Toggle left sidebar
-hl.bind("SUPER + ALT + A", global("quickshell:sidebarLeftToggleDetach")) -- [hidden]
-hl.bind("SUPER + B", global("quickshell:sidebarLeftToggle")) -- [hidden]
-hl.bind("SUPER + O", global("quickshell:sidebarLeftToggle")) -- [hidden]
-hl.bind("SUPER + N", global("quickshell:sidebarRightToggle"), { description = "Toggle right sidebar" }) -- Toggle right sidebar
-hl.bind("SUPER + Slash", global("quickshell:cheatsheetToggle"), { description = "Toggle cheatsheet" }) -- Toggle cheatsheet
-hl.bind("SUPER + K", global("quickshell:oskToggle"), { description = "Toggle on-screen keyboard" }) -- Toggle on-screen keyboard
-hl.bind("SUPER + D", global("quickshell:mediaControlsToggle"), { description = "Toggle media controls" }) -- Toggle media controls
-hl.bind("SUPER + G", global("quickshell:overlayToggle")) -- Toggle overlay
-hl.bind("CTRL + ALT + Delete", global("quickshell:sessionToggle"), { description = "Toggle session menu" }) -- Toggle session menu
-hl.bind("SUPER + J", global("quickshell:barToggle"), { description = "Toggle bar" }) -- Toggle bar
-hl.bind("CTRL + ALT + Delete", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill wlogout || wlogout -p layer-shell")) -- [hidden] Session menu (fallback)
-hl.bind("SHIFT + SUPER + ALT + Slash", exec("qs -p ~/.config/quickshell/" .. qsConfig .. "/welcome.qml")) -- [hidden] Launch welcome app
+-- Holding Super shows the bar that hides by itself
+for _, key in ipairs({ "Super_L", "Super_R" }) do
+    hl.bind(key, shell("peek on"), { ignore_mods = true, transparent = true })
+    hl.bind(key, shell("peek off"), { ignore_mods = true, transparent = true, release = true })
+end
+hl.bind("SUPER + Tab", shell("run"), { description = "Run, with the workspaces", long_press = true })
+hl.bind("SUPER + V", shell("clipboard"), { description = "Clipboard history" })
+hl.bind("SUPER + E", shell("emoji"), { description = "Emoji" })
+hl.bind("SUPER + A", shell("ask"), { description = "Ask" })
+hl.bind("SUPER + B", shell("ask"), { description = "Ask" })
+hl.bind("SUPER + O", shell("ask"), { description = "Ask" })
+hl.bind("SUPER + N", shell("control"), { description = "Control menu" })
+hl.bind("SUPER + Slash", exec("kitty sh -c 'hyprshellctl keys | less'"), { description = "List of all keybinds" })
+hl.bind("SUPER + K", shell("keyboard"), { description = "On-screen keyboard" })
+hl.bind("SUPER + G", shell("game"), { description = "Game menu" })
+hl.bind("CTRL + ALT + Delete", shell("quit", "wlogout -p layer-shell"), { description = "Quit menu" })
+hl.bind("SUPER + J", shell("toggle"), { description = "Show or hide the shell" })
 
-hl.bind("XF86MonBrightnessUp", exec("qs -c " .. qsConfig .. " ipc call brightness increment || brightnessctl s 5%+"), { locked = true, repeating = true }) -- [hidden]
-hl.bind("XF86MonBrightnessDown", exec("qs -c " .. qsConfig .. " ipc call brightness decrement || brightnessctl s 5%-"), { locked = true, repeating = true }) -- [hidden]
+hl.bind("XF86MonBrightnessUp", shell("light up", "brightnessctl s 5%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", shell("light down", "brightnessctl s 5%-"), { locked = true, repeating = true })
+-- On the release: before that Hyprland still has the old state
+hl.bind("Caps_Lock", shell("caps"), { release = true, transparent = true, ignore_mods = true })
 hl.bind("XF86AudioRaiseVolume", exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ -l 1.5"), { locked = true, repeating = true }) -- [hidden]
 hl.bind("XF86AudioLowerVolume", exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true }) -- [hidden]
 
@@ -112,25 +98,19 @@ hl.bind("SUPER + SHIFT + M", exec("wpctl set-mute @DEFAULT_SINK@ toggle"), { loc
 hl.bind("ALT + XF86AudioMute", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true }) -- [hidden]
 hl.bind("XF86AudioMicMute", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true }) -- [hidden]
 hl.bind("SUPER + ALT + M", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true, description = "Toggle mic" }) -- [hidden]
-hl.bind("CTRL + SUPER + T", global("quickshell:wallpaperSelectorToggle"), { description = "Toggle wallpaper selector" }) -- Wallpaper selector
-hl.bind("CTRL + SUPER + ALT + T", global("quickshell:wallpaperSelectorRandom"), { description = "Select random wallpaper" }) -- Random wallpaper
-hl.bind("CTRL + SUPER + T", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || ~/.config/quickshell/" .. qsConfig .. "/scripts/colors/switchwall.sh"), { description = "Change wallpaper" }) -- [hidden] Change wallpaper (fallback)
-hl.bind("CTRL + SUPER + R", exec("killall ags agsv1 gjs ydotool qs quickshell; qs -c " .. qsConfig .. " &")) -- Restart widgets
-hl.bind("CTRL + SUPER + P", global("quickshell:panelFamilyCycle")) -- Cycle panel family
+hl.bind("CTRL + SUPER + T", shell("wallpaper"), { description = "Wallpaper menu" })
+hl.bind("CTRL + SUPER + ALT + T", shell("wallpaper random"), { description = "Random wallpaper" })
+hl.bind("CTRL + SUPER + R", shell("restart", "hyprshell"), { description = "Restart the shell" })
 
 -- ##! Utilities
 -- Screenshot, Record, OCR, Color picker, Clipboard history
-hl.bind("SUPER + V", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || cliphist list | fuzzel --match-mode fzf --dmenu | cliphist decode | wl-copy"), { description = "Copy clipboard history entry" }) -- [hidden] Clipboard history >> clipboard (fallback)
-hl.bind("SUPER + Period", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pkill fuzzel || ~/.config/hypr/hyprland/scripts/fuzzel-emoji.sh copy"), { description = "Copy an emoji" }) -- [hidden] Emoji >> clipboard (fallback)
-hl.bind("SUPER + SHIFT + S", global("quickshell:regionScreenshot")) -- Screen snip
-hl.bind("SUPER + SHIFT + S", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent")) -- [hidden] Screen snip (fallback)
--- (only change vs .conf: the inner `hyprctl dispatch global quickshell:regionScreenshot` is rewritten to the 0.57.1 Lua form)
-hl.bind("SUPER + SHIFT + D", exec([[sh -c 'dir="$(jq -r ".screenSnip.savePath // empty" "$HOME/.config/illogical-impulse/config.json")"; [ -z "$dir" ] && notify-send "Screen snip savePath is empty" && exit 1; before="$(ls -1t "$dir"/screenshot-*.png 2>/dev/null | sed -n "1p")"; hyprctl dispatch "hl.dsp.global(\"quickshell:regionScreenshot\")"; for i in $(seq 1 120); do now="$(ls -1t "$dir"/screenshot-*.png 2>/dev/null | sed -n "1p")"; [ -n "$now" ] && [ "$now" != "$before" ] && { pinta "$now"; exit 0; }; sleep 0.1; done; notify-send "No new snip file found for Pinta"']])) -- Native screen snip >> Pinta
-hl.bind("SUPER + SHIFT + A", global("quickshell:regionSearch")) -- Google Lens
-hl.bind("SUPER + SHIFT + A", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || pidof slurp || ~/.config/hypr/hyprland/scripts/snip_to_search.sh")) -- [hidden] Google Lens (fallback)
+hl.bind("SUPER + Period", shell("emoji", "~/.config/hypr/hyprland/scripts/fuzzel-emoji.sh copy"), { description = "Emoji" })
+hl.bind("SUPER + SHIFT + S", shell("snip", "hyprshot --freeze --clipboard-only --mode region --silent"), { description = "Picture of a part of the screen" })
+hl.bind("SUPER + SHIFT + D", shell("snip edit"), { description = "Part of the screen into Pinta" })
+hl.bind("SUPER + SHIFT + A", shell("snip search", "~/.config/hypr/hyprland/scripts/snip_to_search.sh"), { description = "Search for a part of the screen" })
 -- OCR
-hl.bind("SUPER + SHIFT + T", global("quickshell:regionOcr")) -- Character recognition >> clipboard
-hl.bind("SUPER + SHIFT + U", global("quickshell:regionTranslate")) -- OCR German >> translate to English (übersetzen)
+hl.bind("SUPER + SHIFT + T", shell("ocr"), { description = "Copy the text of a part of the screen" })
+hl.bind("SUPER + SHIFT + U", shell("ocr translate"), { description = "Translate a part of the screen" })
 -- bind = Super+Shift, T,exec, qs -c $qsConfig ipc call TEST_ALIVE || pidof slurp || grim -g "$(slurp $SLURP_ARGS)" "/tmp/ocr_image.png" && tesseract "/tmp/ocr_image.png" stdout -l $(tesseract --list-langs | awk 'NR>1{print $1}' | tr '\\n' '+' | sed 's/\\+$/\\n/') | wl-copy && rm "/tmp/ocr_image.png" # [hidden]
 -- Color picker
 hl.bind("SUPER + SHIFT + C", exec("hyprpicker -a"), { description = "Color picker" }) -- Pick color (Hex) >> clipboard
@@ -139,12 +119,12 @@ hl.bind("Print", exec("grim - | wl-copy"), { locked = true }) -- Screenshot >> c
 hl.bind("CTRL + Print", exec([[mkdir -p $(xdg-user-dir PICTURES)/Screenshots && grim $(xdg-user-dir PICTURES)/Screenshots/Screenshot_"$(date '+%Y-%m-%d_%H.%M.%S')".png]]), { locked = true, non_consuming = true }) -- Screenshot >> clipboard & file (file)
 hl.bind("CTRL + Print", exec("grim - | wl-copy"), { locked = true, non_consuming = true }) -- [hidden] Screenshot >> clipboard & file (clipboard)
 -- Recording stuff
-hl.bind("SUPER + SHIFT + R", global("quickshell:regionRecord"), { locked = true }) -- Record region (no sound)
+hl.bind("SUPER + SHIFT + R", shell("record"), { locked = true, description = "Video of a part of the screen, again to stop" })
 -- bindl = Super+Shift, R, exec, qs -c $qsConfig ipc call TEST_ALIVE || ~/.config/quickshell/$qsConfig/scripts/videos/record.sh # [hidden] Record region (no sound) (fallback)
 -- bindl = Super+Alt, R, global, quickshell:regionRecord # [hidden] Record region (no sound)
 -- bindl = Super+Alt, R, exec, qs -c $qsConfig ipc call TEST_ALIVE || ~/.config/quickshell/$qsConfig/scripts/videos/record.sh # [hidden] Record region (no sound) (fallback)
 -- bindl = Ctrl+Alt, R, exec, ~/.config/quickshell/$qsConfig/scripts/videos/record.sh --fullscreen # [hidden] Record screen (no sound)
-hl.bind("SUPER + SHIFT + V", global("quickshell:regionRecordWithSound"), { locked = true }) -- Record region (with sound)
+hl.bind("SUPER + SHIFT + V", shell("record sound"), { locked = true, description = "Video with sound, again to stop" })
 -- AI
 hl.bind("SUPER + SHIFT + ALT + mouse:273", exec("~/.config/hypr/hyprland/scripts/ai/primary-buffer-query.sh"), { description = "Generate AI summary for selected text" }) -- [hidden] AI summary for selected text
 
@@ -305,8 +285,7 @@ hl.bind("SUPER + ALT + f12", exec([=[bash -c 'RANDOM_IMAGE=$(find ~/Pictures -ty
 hl.bind("SUPER + ALT + Equal", exec([[notify-send "Urgent notification" "Ah hell no" -u critical -a 'Hyprland keybind']])) -- [hidden]
 
 -- ##! Session
--- was: exec, hyprctl dispatch global quickshell:lock (old hyprctl dispatch syntax is gone in 0.57.1)
-hl.bind("SUPER + ALT + L", global("quickshell:lock"), { description = "Lock" }) -- Lock (direct qs lock)
+hl.bind("SUPER + ALT + L", shell("lock"), { description = "Lock" })
 -- bindld = Super+Shift, L, Suspend system, exec, systemctl suspend || loginctl suspend # Sleep
 -- bindl=,switch:on:Lid Switch, exec, systemctl suspend || loginctl suspend # [hidden] Suspend when laptop lid is closed, uncomment if for whatever reason it's not the default behavior
 hl.bind("CTRL + SHIFT + ALT + SUPER + Delete", exec("systemctl poweroff || loginctl poweroff"), { description = "Shutdown" }) -- [hidden] Power off
@@ -316,10 +295,8 @@ hl.bind("CTRL + SHIFT + ALT + SUPER + Delete", exec("systemctl poweroff || login
 hl.bind("SUPER + Minus", exec("~/.config/hypr/hyprland/scripts/zoom.sh decrease 0.3"), { repeating = true }) -- Zoom out
 hl.bind("SUPER + Equal", exec("~/.config/hypr/hyprland/scripts/zoom.sh increase 0.3"), { repeating = true }) -- Zoom in
 -- Zoom with keypad
-hl.bind("SUPER + code:82", exec("qs -c " .. qsConfig .. " ipc call zoom zoomOut"), { repeating = true }) -- [hidden] Zoom out
-hl.bind("SUPER + code:86", exec("qs -c " .. qsConfig .. " ipc call zoom zoomIn"), { repeating = true }) -- [hidden] Zoom in
-hl.bind("SUPER + code:82", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || ~/.config/hypr/hyprland/scripts/zoom.sh decrease 0.1"), { repeating = true }) -- [hidden] Zoom out
-hl.bind("SUPER + code:86", exec("qs -c " .. qsConfig .. " ipc call TEST_ALIVE || ~/.config/hypr/hyprland/scripts/zoom.sh increase 0.1"), { repeating = true }) -- [hidden] Zoom in
+hl.bind("SUPER + code:82", exec("~/.config/hypr/hyprland/scripts/zoom.sh decrease 0.1"), { repeating = true })
+hl.bind("SUPER + code:86", exec("~/.config/hypr/hyprland/scripts/zoom.sh increase 0.1"), { repeating = true })
 
 -- ##! Media
 hl.bind("SUPER + SHIFT + N", exec([[playerctl next || playerctl position `bc <<< "100 * $(playerctl metadata mpris:length) / 1000000 / 100"`]]), { locked = true }) -- Next track
@@ -340,7 +317,7 @@ hl.bind("SUPER + Z", exec("zen-browser")) -- Browser
 hl.bind("SUPER + SHIFT + O", exec([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "wps" "onlyoffice-desktopeditors" "libreoffice"]])) -- Office software
 -- bind = Super, X, exec, ~/.config/hypr/hyprland/scripts/launch_first_available.sh "kate" "gnome-text-editor" "emacs" # Text editor
 hl.bind("CTRL + SUPER + V", exec([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "pavucontrol-qt" "pavucontrol"]])) -- Volume mixer
-hl.bind("SUPER + SHIFT + Slash", exec([[XDG_CURRENT_DESKTOP=gnome ~/.config/hypr/hyprland/scripts/launch_first_available.sh "qs -p ~/.config/quickshell/]] .. qsConfig .. [[/settings.qml" "systemsettings" "gnome-control-center" "better-control"]])) -- Settings app
+hl.bind("SUPER + SHIFT + Slash", exec([[XDG_CURRENT_DESKTOP=gnome ~/.config/hypr/hyprland/scripts/launch_first_available.sh "systemsettings" "gnome-control-center" "better-control"]])) -- Settings app
 hl.bind("CTRL + SHIFT + Escape", exec([[~/.config/hypr/hyprland/scripts/launch_first_available.sh "gnome-system-monitor" "plasma-systemmonitor --page-name Processes" "command -v btop && kitty -1 fish -c btop"]])) -- Task manager
 
 -- Auto-clicker toggle (ydotool)

@@ -2,12 +2,13 @@
 -- `exec-once` -> run once at compositor start via the "hyprland.start" event.
 -- hl.exec_cmd runs through /bin/sh -c, so `~`, `&`, `&&` and quoting behave as before.
 
-local vars = require("hyprland.variables")
-
 hl.on("hyprland.start", function()
     -- Bar, wallpaper
     hl.exec_cmd("~/.config/hypr/hyprland/scripts/start_geoclue_agent.sh")
-    hl.exec_cmd("qs -c " .. vars.qsConfig .. " &")
+    hl.exec_cmd("hyprshell")
+    -- Quickshell, the shell before it (its files stay in ~/.config/quickshell). One of the two, never both:
+    -- hl.exec_cmd("qs -c ii &")
+    hl.exec_cmd("hyprsunset --identity") -- night light and gamma of the control menu; Quickshell started it itself
     hl.exec_cmd("~/.config/hypr/custom/scripts/__restore_video_wallpaper.sh")
 
     -- Core components (authentication, lock screen, notification daemon)
@@ -21,8 +22,8 @@ hl.on("hyprland.start", function()
 
     -- Clipboard: history
     -- hl.exec_cmd("wl-paste --watch cliphist store &")
-    hl.exec_cmd("wl-paste --type text --watch bash -c 'cliphist store && qs -c " .. vars.qsConfig .. " ipc call cliphistService update'")
-    hl.exec_cmd("wl-paste --type image --watch bash -c 'cliphist store && qs -c " .. vars.qsConfig .. " ipc call cliphistService update'")
+    hl.exec_cmd("wl-paste --type text --watch cliphist store")
+    hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
     -- Cursor
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")

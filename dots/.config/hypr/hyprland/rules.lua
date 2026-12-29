@@ -627,3 +627,6 @@ hl.window_rule({
     match = { pin = true },
     border_color = "rgba(ffffffAA) rgba(ffffff77)",
 })
+
+-- hyprshell moves its surfaces itself
+hl.layer_rule({ name = "hyprshell", match = { namespace = "^hyprshell$" }, no_anim = true })

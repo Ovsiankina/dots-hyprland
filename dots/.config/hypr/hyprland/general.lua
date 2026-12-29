@@ -4,11 +4,8 @@
 hl.gesture({ fingers = 3, direction = "swipe", action = "move" })
 hl.gesture({ fingers = 3, direction = "pinch", action = "float" })
 hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
--- hyprlang `dispatcher, global, ...` has no string action in Lua: use a function.
 hl.gesture({ fingers = 4, direction = "up",
-    action = function() hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesToggle")) end })
-hl.gesture({ fingers = 4, direction = "down",
-    action = function() hl.dispatch(hl.dsp.global("quickshell:overviewWorkspacesClose")) end })
+    action = function() hl.dispatch(hl.dsp.exec_cmd("hyprshellctl run")) end })
 
 hl.config({
     gestures = {
