@@ -141,7 +141,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 export PATH=$HOME/.opencode/bin:$PATH
 export PATH="$HOME/.npm-global/bin:$PATH"
 
-# Hermes Agent — ensure ~/.local/bin is on PATH
+# ensure ~/.local/bin is on PATH
 export PATH="$HOME/.local/bin:$PATH"
 
 # fnm
