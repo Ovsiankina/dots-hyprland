@@ -1,5 +1,7 @@
 # Hyprshell configuration. Every value here is optional; a missing value uses
-# the default shown. The file is re-read on save.
+# the default shown. The file is re-read on save. What is of one machine or not to be shared (the
+# colors in use, the wallpaper, the place of the weather, the fans) is in hyprshell.local.toml
+# beside it, which wins and is not in git. What you click goes there; color presets come here.
 
 [colors]
 mode = "night"           # day | night
@@ -8,9 +10,11 @@ mode = "night"           # day | night
 # text = "#15101A"     # moved in lightness, never in hue, until it reads
 # accent = "#6F1FD0"   # the same as lettering; exact as a fill
 from_picture = false   # true: swirl and accent are those of the picture on the wallpaper, and the next one brings its own
-swirl = ["#771ED1", "#0AB7D6", "#E8C636", "#13C826"]
-accent = "#7A1AFF"
-# apply = ""           # a command of your own that runs after a change of them, see docs/colors.md; empty: none
+apply = "hyprctl eval accent_border()"  # a command of your own that runs after a change of them, see docs/colors.md; here: the border of the focused window, hypr/custom/general.lua
+swirl = ["#0A0100", "#610900", "#C71B00", "#F51F00"]
+text = "#FFFFFF"
+accent = "#AD1100"
+ground = { day = "#DED3C5", night = "#000000" }
 # "save as preset" in the color menu adds these at the end of the file, 32 at most. Rename or
 # delete them there; a color that is left out is the design's.
 # [[colors.preset]]
@@ -32,12 +36,14 @@ show = "slate"         # slate | swirl | an image file: png, jpg, webp, bmp, svg
 folder = "~/Pictures/Wallpapers"  # the pictures of the menu and of hyprshellctl wallpaper random; not those in the folders inside it
 fit = "screen"         # screen: the picture fills the screen; column: it takes the place of the paint in the slate column
 change = "never"       # never | hour | day | login: when another picture comes by itself, while a picture is the wallpaper
+
 # [wallpaper.on]       # what one screen shows in place of show, by its name
 # DP-3 = "swirl"
 
 [motion]
 controls_ms = 90       # per control; larger is slower, 0 turns it off
 decor_ms = 950         # swirl, frame, title; 5700 is the prototype's slow motion (key s), 0 turns it off
+adhd_focus = true
 
 [bar]
 vitals = ["cpu", "gpu", "bat"]  # cpu | gpu | temp | bat, in this order; without a battery bat shows temp
@@ -45,7 +51,7 @@ swirl = true           # false leaves plain sheet between the cells
 workspaces = 9         # numbered dots in the workspaces cell, 1 to 10
 updates_minutes = 60   # how often pending updates are counted, from ten seconds after the start on; an upgrade that has ended counts at once
 autohide = true        # the bar is there only while the pointer is at the bottom edge, Super is held or a menu is open, over the windows; false: always
-tray = ["steam"]              # the programs with a place in the bar, by name, such as "nextcloud"; the others are behind the arrow, whose list writes this
+tray = ["steam", "spotify-client"]              # the programs with a place in the bar, by name, such as "nextcloud"; the others are behind the arrow, whose list writes this
 scroll = ["light", "volume"]  # what the wheel moves over the left half and over the right one: light | volume
 step = 5               # how many points a volume or light key and a notch of the wheel move, 1 to 50
 
@@ -69,7 +75,7 @@ sound = true           # with each of them and at the plug (needs ffplay)
 saver_below = 20       # the saver profile takes over while it runs down below this many percent; 0 leaves the profile alone
 
 [game]
-tools = ["crosshair", "recorder", "mixer", "system", "keys"]  # which tabs the game menu has, in this order
+tools = ["crosshair", "recorder", "mixer", "system", "keys", "log", "vitals"]  # which tabs the game menu has, in this order
 
 # The game mode of the control menu. It writes these two keys itself, and lies
 # over the rest of this file without changing it.
@@ -80,8 +86,8 @@ does = ["paint", "effects", "quiet", "performance"]  # also "bar": the paint sta
 # The shade over bright windows.
 [flash]
 on = true
-strength = 0.6         # 0 to 1
-always = false         # true works by day too, not only in night mode
+strength = 1.0         # 0 to 1
+always = true         # true works by day too, not only in night mode
 
 [notifications]
 life_ms = 6000         # how long a card stays, 500 to 600000; urgent ones stay until you deal with them
@@ -155,3 +161,23 @@ swirl = ["#771ED1", "#0AB7D6", "#E8C636", "#13C826"]
 name = "preset 2"
 swirl = ["#771ED1", "#0AB7D6", "#E8C636", "#13C826"]
 accent = "#7A1AFF"
+
+[[colors.preset]]
+name = "preset 3"
+swirl = ["#1C0835", "#0324D3", "#F6E628", "#29F61D"]
+accent = "#152D98"
+ground = "#040208"
+
+[[colors.preset]]
+name = "preset 4"
+swirl = ["#280500", "#610900", "#C71B00", "#000000"]
+text = "#FFFFFF"
+accent = "#AD1100"
+ground = { day = "#DED3C5", night = "#000000" }
+
+[[colors.preset]]
+name = "preset 5"
+swirl = ["#0A0100", "#610900", "#C71B00", "#F51F00"]
+text = "#FFFFFF"
+accent = "#AD1100"
+ground = { day = "#DED3C5", night = "#000000" }

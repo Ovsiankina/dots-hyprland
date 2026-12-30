@@ -33,6 +33,7 @@ dots/.config/hypr/monitors.conf
 dots/.config/hypr/monitors.lua
 
 # What hyprshell writes beside its config
+dots/.config/hyprshell/*.local.toml
 dots/.config/hyprshell/agenda.toml*
 dots/.config/hyprshell/game.toml
 dots/.config/hyprshell/notes.txt
