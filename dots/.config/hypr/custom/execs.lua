@@ -6,3 +6,7 @@
 -- hl.on("hyprland.start", function()
 --     hl.exec_cmd("fcitx5")
 -- end)
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("spotify")
+end)
